@@ -1,60 +1,80 @@
+
+
+
+
 #include <iostream>
+#include <stack>
+#include <string>
 using namespace std;
 
-struct CLL
+int precedence(char op)
 {
-    int data;
-    CLL* next;
-};
+    if (op == '^')
+        return 3;
+    else if (op == '*' || op == '/')
+        return 2;
+    else if (op == '+' || op == '-')
+        return 1;
+    else
+        return 0;
+}
 
 int main()
 {
-    int n;
-    cout << "Enter the number of nodes: ";
-    cin >> n;
+    string infix, postfix = "";
+    stack<char> s;
 
-    CLL* head = NULL;
-    CLL* last = NULL;
-    CLL* temp;
+    cout << "Enter infix expression:";
+    cin >> infix;
 
-    // Create the circular linked list
-    for (int i = 1; i <= n; i++)
+    for (int i = 0; i < infix.length(); i++)
     {
-        CLL* node = new CLL;
+        char ch = infix[i];
 
-        cout << "Enter the node data: ";
-        cin >> node->data;
-
-        node->next = NULL;
-
-        if (head == NULL)
+        if (isalnum(ch))
         {
-            head = node;
-            last = node;
+            postfix += ch;
+        }
+        else if (ch == '(')
+        {
+            s.push(ch);
+        }
+        else if (ch == ')')
+        {
+            while (!s.empty() && s.top() != '(')
+            {
+                postfix += s.top();
+                s.pop();
+            }
+
+            if (!s.empty())
+                s.pop();
         }
         else
         {
-            last->next = node;
-            last = node;
-        }
+            while (!s.empty() && s.top() != '(' &&
+                   (precedence(s.top()) > precedence(ch) ||
+                   (precedence(s.top()) == precedence(ch) && ch != '^')))
+            {
+                postfix += s.top();
+                s.pop();
+            }
 
-        last->next = head;
+            s.push(ch);
+        }
     }
 
-    // Display the circular linked list
-    if (head != NULL)
+    while (!s.empty())
     {
-        temp = head;
-
-        do
-        {
-            cout << temp->data << " -> ";
-            temp = temp->next;
-        }
-        while (temp != head);
-
-        cout << "Back to head";
+        postfix += s.top();
+        s.pop();
     }
+
+    cout << "Postfix expression:" << postfix;
 
     return 0;
 }
+
+
+
+
