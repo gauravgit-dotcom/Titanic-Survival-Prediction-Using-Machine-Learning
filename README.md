@@ -1,15 +1,27 @@
-
 #include <iostream>
+#include <string>  // For using string functions
+#include <algorithm>  // For using transform function
 using namespace std;
 
-int main() {
+// Function to print the greeting
+void printGreeting(const string& name) {
 
-    int i; // Declared outside so it can be used after the loop
+    // Convert the greeting to uppercase
+    string upperGreeting = "Hello, " + name + "!";
+
+    // converts the string to uppercase
+    transform(upperGreeting.begin(), upperGreeting.end(), upperGreeting.begin(), ::toupper);
+
+    // Print the final result
+    cout << "Final Result: " << upperGreeting << endl;
+}
+
+int main() {
+    // The name to be used in the greeting
+    string name = "Alice";
     
-    for (i = 0; i < 5; i++) {
-        cout << i << " "; // Use << instead of +
-    }
+    printGreeting(name);
+
+
     
-    cout << i; // Prints 5
-    return 0;
 }
