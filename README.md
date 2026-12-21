@@ -7,6 +7,7 @@ void print(int i) {
 
 // Function to print a double
 void print(double d) {
+
     cout << "Printing double: " << d << std::endl;
 }
 
