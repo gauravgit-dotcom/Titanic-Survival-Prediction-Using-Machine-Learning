@@ -35,3 +35,5 @@ int main() {
     cout << area(2, 4);  // Calls area(int length, int width)
     return 0;
 }
+
+
