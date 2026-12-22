@@ -17,6 +17,7 @@ void print(std::string s) {
 }
 
 // Function to calculate area of a square
+
 int area(int side){
     return side * side;
 }
