@@ -97,6 +97,43 @@ int main(){
     }
 }
 
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+void solve() {
+    string S;
+    if (!(cin >> S)) return;
+    int N = S.length();
+    if (N < 2) {
+        cout << 0 << "\n";
+        return;
+    }
+    
+    // Frequency array of size 676 (26 * 26 possible character pairs)
+    vector<int> freq(676, 0);
+    for (int i = 0; i < N - 1; i++) {
+        int code = (S[i] - 'a') * 26 + (S[i + 1] - 'a');
+        freq[code]++;
+    }
+    
+    int count = 0;
+    for (int i = 0; i < 676; i++) {
+        if (freq[i] > 1) {
+            count++;
+        }
+    }
+    cout << count << "\n";
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    solve();
+    return 0;
+}
 
 
 
