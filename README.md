@@ -140,6 +140,86 @@ int main() {
 
 
 
+-------
+
+#include <iostream>
+using namespace std;
+
+#define SIZE 5
+
+int q[SIZE];
+int f = r = -1;
+
+void enqueue()
+{
+    int n;
+
+    if ((r + 1) % SIZE == f)
+    {
+        cout << "Queue is full";
+    }
+    else
+    {
+        cout << "Enter the element n:";
+        cin >> n;
+
+        if (f == -1)
+        {
+            f = 0;
+        }
+
+        r = (r + 1) % SIZE;
+        q[0] = n;
+
+        cout << "Element inserted successfully";
+    }
+}
+
+void dequeue()
+{
+    if (f == -1)
+    {
+        cout << "Queue is empty\n";
+    }
+    else
+    {
+        cout << "Element deleted is:" << q[f] << endl;
+
+        if (f == r)
+        {
+            f = r = -1;
+        }
+        else
+        {
+            f = (f + 1) % SIZE;
+        }
+    }
+}
+
+void display()
+{
+    if (f == -1)
+    {
+        cout << "Queue is empty\n";
+    }
+    else
+    {
+        cout << "Elements in the queue are:\n";
+
+        for (int i = f; ; i = (i + 1) % SIZE)
+        {
+            cout << q[i] << " ";
+
+            if (i == r)
+                break;
+        }
+    }
+}
+
+
+
+
+
 
 
 
